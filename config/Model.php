@@ -15,7 +15,7 @@ class  Model
     // Instancie la connexion
      private static function setBdd()
       {
-        self::$_dbb = new \PDO('mysql:host=localhost;dbname=ges_organisations;charset=utf8', 'root', '');
+        self::$_dbb = new \PDO(getenv('DB_DSN') ?: 'mysql:host=localhost;dbname=ges_organisations;charset=utf8', getenv('DB_USER') ?: 'root', getenv('DB_PASSWORD') ?: '');
         self::$_dbb->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_WARNING);
       }
 
@@ -31,12 +31,12 @@ class  Model
     public static function getConnectionOracle()
     {
         $tns = " 
-                (DESCRIPTION = (ADDRESS_LIST = (ADDRESS = (PROTOCOL = TCP)(HOST = 192.168.180.61)(PORT = 1521)))
-                (CONNECT_DATA = (SERVER = DEDICATED)(SID = EADB)))
+                (DESCRIPTION = (ADDRESS_LIST = (ADDRESS = (PROTOCOL = TCP)(HOST = ".getenv('ORACLE_HOST').")(PORT = ".(getenv('ORACLE_PORT') ?: '1521').")))
+                (CONNECT_DATA = (SERVER = DEDICATED)(SID = ".getenv('ORACLE_SID').")))
             ";
             
-        $db_username = "odasensource";
-        $db_password = "odasensource2018";
+        $db_username = getenv('ORACLE_USER');
+        $db_password = getenv('ORACLE_PASSWORD');
         try{
             $conn = new \PDO("oci:dbname=".$tns,$db_username,$db_password);
            
@@ -53,10 +53,10 @@ class  Model
         //$mssqldriver = '{SQL Server Native Client 11.0}';
         //$mssqldriver = '{ODBC Driver 11 for SQL Server}';
 
-        $hostname='192.168.180.180';
-        $dbname='API_WEB2SMS';
-        $username='sa';
-        $password='Expresso2015';
+        $hostname=getenv('MSSQL_HOST');
+        $dbname=getenv('MSSQL_DB');
+        $username=getenv('MSSQL_USER');
+        $password=getenv('MSSQL_PASSWORD');
         try {
             $dbDB = new \PDO("odbc:Driver=$mssqldriver;Server=$hostname;Database=$dbname", $username, $password);
             //var_dump($dbDB); die();
