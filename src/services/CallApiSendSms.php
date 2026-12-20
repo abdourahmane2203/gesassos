@@ -7,7 +7,7 @@ class CallApiSendSms
 
     public static function sendSms($sms_from , $sms_to, $sms_text, $signature)
     {
-        $url = 'http://192.168.132.26/api-sms-smpp/sms/send';
+        $url = getenv('SMS_API_URL');
 
         $data = [
             'sms_from'=> $sms_from,
